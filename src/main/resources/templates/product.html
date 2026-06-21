@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::Layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+		<div class="container-fluid bg-primary p-5 mt-4">
+			<div class="row">
+				<div class="col-md-8 offset-md-2">
+					<form action="/product" method="get">
+						<div class="input-group">
+							<input type="text" class="form-control" name="ch">
+							<button class="btn btn-light text-dark ms-1 col-md-2">
+								<i class="fa-solid fa-magnifying-glass"></i>Search
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<div class="container-fluid mt-1">
+			<div class="row">
+				<div class="col-md-2">
+					<div class="list-group">
+						<p class="fs-4">Category</p>
+						<a href="/product" class="list-group-item list-group-item-action"
+							th:classappend="${paramValue == ''} ? 'active':''"
+							aria-current="true">All </a> <a th:each="c:${categories}"
+							th:href="@{'/product?category='+${c.name}}"
+							th:classappend="${paramValue == c.name} ? 'active':''"
+							class="list-group-item list-group-item-action"
+							th:text="${c.name}">Electronics</a>
+
+					</div>
+				</div>
+
+				<div class="col-md-10">
+					<div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+						<div class="card-body">
+							<p class="fs-3 text-center">Product</p>
+
+
+							<div class="row">
+								<th:block th:if="${productsSize>0}">
+									<div class="col-md-3" th:each="product:${products}">
+										<div class="card ">
+											<div class="card-body text-center">
+												<img alt=""
+													th:src="${product.image}"
+													width="100%" height="150px">
+												<p class="fs-5" th:text="${product.title}">Laptop</p>
+												<div class="row text-center">
+													<p class="fs-6 fw-bold">
+														&#8377;<span th:text="${product.discountPrice}"></span><br>
+														&#8377;<span
+															class="text-decoration-line-through text-secondary"
+															th:text="${product.price}"> 79999 </span> <span
+															class="fs-6 text-success" th:text="${product.discount}"></span>
+														<span class="fs-6 text-success">%off</span>
+													</p>
+													<a th:href="@{'/view_product/'+${product.id}}"
+														class="btn btn-primary col-md-6 offset-md-3">View
+														Details</a>
+												</div>
+											</div>
+										</div>
+									</div>
+								</th:block>
+
+								<th:block th:unless="${productsSize > 0}">
+									<p class="fs-4 text-center mt-4 text-secondary">Product not
+										available</p>
+								</th:block>
+
+							</div>
+
+						</div>
+					</div>
+
+					<!-- Pagination -->
+					<div class="row">
+						<div class="col-md-4">Total Products : [[${totalElements}]]</div>
+						<div class="col-md-6">
+							<th:block th:if="${productsSize > 0}">
+								<nav aria-label="Page navigation example">
+									<ul class="pagination">
+										<li class="page-item"><a class="page-link"
+											th:classappend="${isFirst}?'disabled':''"
+											th:href="@{'/product?pageNo='+${pageNo-1}}">Previous</a></li>
+
+										<li th:each="i:${#numbers.sequence(1, totalPages)}"
+											class="page-item" th:classappend="${pageNo+1==i}?'active':''"><a
+											class="page-link" th:href="@{'/product?pageNo='+${i-1}}">[[${i}]]</a>
+										<li class="page-item"><a class="page-link"
+											th:classappend="${isLast}?'disabled':''"
+											th:href="@{'/product?pageNo='+${pageNo+1}}">Next</a></li>
+									</ul>
+								</nav>
+							</th:block>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+	</section>
+</body>
+</html>

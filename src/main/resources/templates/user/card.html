@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+		<div class="container-fluid mt-4 p-5">
+			<div class="card card-sh">
+				<div class="card-header text-center">
+					<p class="fs-4">View Card</p>
+
+					<th:block th:if="${successMsg}">
+						<p class="text-success fw-bold" th:text="${successMsg}"></p>
+					</th:block>
+
+					<th:block th:if="${errorMsg}">
+						<p class="text-danger fw-bold" th:text="${errorMsg}"></p>
+					</th:block>
+				</div>
+				<div class="card-body">
+					<table class="table">
+						<thead>
+							<tr>
+								<th scope="col">SL No.</th>
+								<th scope="col">Image</th>
+								<th scope="col">Product Name</th>
+								<th scope="col">Price</th>
+								<th scope="col" class="text-center">Quantity</th>
+								<th scope="col">Total Price</th>
+
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="card : ${cards}">
+								<th scope="row" th:text="${card.id}">1</th>
+								<td><img alt=""
+									th:src="${card.product.image}"
+									width="85px" height="95px"></td>
+								<td th:text="${card.product.title}"></td>
+								<td th:text="${card.product.discountPrice}"></td>
+								<td class="text-center"><a
+									th:href="@{'/user/cardQuantityUpdate?sy=de&cid='+${card.id}}">
+										<i class="fa-solid fa-minus"></i>
+								</a> [ [[${card.quantity}]] ] <a
+									th:href="@{'/user/cardQuantityUpdate?sy=in&cid=' +${card.id}}"><i
+										class="fa-solid fa-plus"></i></a></td>
+								<td th:text="${card.totalPrice}"></td>
+
+								<!-- <td> <a th:href="@{'/admin/editProduct/'+${product.id}}" class="btn btn-sm btn-primary"> <i
+											class="fa-solid fa-pen-to-square"></i>Edit
+									</a> <a th:href="@{'/admin/deleteProduct/' + ${product.id}}" class="btn btn-sm btn-danger"><i
+											class="fa-solid fa-trash fa-1x"></i> Delete</a></td> -->
+							</tr>
+							<tr>
+								<td colspan="4"></td>
+								<td class="fw-bold">Total Amount</td>
+								<td class="fw-bold" th:text="${totalOrderPrice}"></td>
+							</tr>
+
+						</tbody>
+
+					</table>
+					
+					<div class="text-center">
+						<a href="/user/orders" class="btn btn-success">Proceed to Payment</a>
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+	</section>
+</body>
+</html>
